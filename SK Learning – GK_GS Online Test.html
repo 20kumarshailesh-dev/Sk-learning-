@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SK Learning – GK/GS Online Test</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind & Inter for crisp Hindi & English rendering -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Hind', 'sans-serif'],
+                        hindi: ['Hind', 'sans-serif'],
+                    },
+                    colors: {
+                        brandBlue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            700: '#1d4ed8',
+                            800: '#1e3a8a',
+                            900: '#0f172a', // Deep Dark Blue
+                            950: '#090d16',
+                        },
+                        brandOrange: {
+                            400: '#fb923c',
+                            500: '#f97316', // Vibrant Orange
+                            600: '#ea580c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Hind', 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.15);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen bg-slate-50 text-slate-900">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="bg-brandBlue-900 text-white shadow-lg sticky top-0 z-40 border-b border-brandBlue-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo & Brand Name -->
+                <div onclick="goHome()" class="flex items-center space-x-3 cursor-pointer group">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-brandOrange-500 to-brandOrange-600 rounded-xl flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <span class="text-white font-extrabold text-xl sm:text-2xl tracking-tighter">SK</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-none">
+                            SK <span class="text-brandOrange-500">Learning</span>
+                        </h1>
+                        <p class="text-[11px] sm:text-xs text-slate-300 font-medium tracking-wide mt-0.5">GK/GS Online Test</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Actions -->
+                <div class="flex items-center space-x-2 sm:space-x-4">
+                    <button onclick="goHome()" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-white hover:bg-brandBlue-800 transition flex items-center gap-2">
+                        <i class="fas fa-home text-brandOrange-500"></i>
+                        <span class="hidden sm:inline">होम पेज</span>
+                    </button>
+                    <button onclick="openAdminModal()" class="px-3 py-2 rounded-lg text-sm font-semibold bg-brandBlue-800 hover:bg-brandBlue-700 text-white border border-brandBlue-700 transition flex items-center gap-2">
+                        <i class="fas fa-plus-circle text-brandOrange-400"></i>
+                        <span>+ प्रश्न जोड़ें</span>
+                    </button>
+                    <button onclick="openSetupModal('Mock Test', 'all', 'Full Mock Test')" class="bg-brandOrange-500 hover:bg-brandOrange-600 text-white px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-sm font-bold shadow-md hover:shadow-lg transition flex items-center gap-2">
+                        <i class="fas fa-bolt"></i>
+                        <span>फ्री मॉक टेस्ट</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-grow">
+
+        <!-- ==================== 1. HOME VIEW ==================== -->
+        <div id="home-view" class="block">
+            
+            <!-- Hero Banner -->
+            <section class="bg-gradient-to-br from-brandBlue-900 via-brandBlue-800 to-brandBlue-950 text-white py-10 sm:py-16 px-4 relative overflow-hidden">
+                <!-- Decorative background shapes -->
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 rounded-full bg-brandOrange-500 opacity-10 blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 rounded-full bg-blue-500 opacity-10 blur-3xl"></div>
+
+                <div class="max-w-7xl mx-auto relative z-10 text-center">
+                    <span class="inline-block bg-brandOrange-500/20 border border-brandOrange-500/40 text-brandOrange-400 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-4">
+                        <i class="fas fa-graduation-cap mr-1.5"></i> सरकारी नौकरी की पक्की तैयारी (100% निःशुल्क)
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4 leading-tight">
+                        GK और GS की स्मार्ट ऑनलाइन प्रैक्टिस <br class="hidden sm:block">
+                        <span class="text-brandOrange-500">SK Learning</span> के साथ
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+                        Bihar Police, Bihar SI, BSSC, SSC CGL, GD, Railway NTPC और BPSC परीक्षाओं के नवीनतम पैटर्न पर आधारित प्रश्नों का अभ्यास करें। विस्तृत हिंदी व्याख्या और लाइव रैंक/स्कोर कार्ड के साथ।
+                    </p>
+
+                    <!-- Quick Feature Pills (6 Important Features) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 max-w-5xl mx-auto">
+                        <button onclick="openSetupModal('Daily GK Quiz', 'all', 'Daily GK Quiz')" class="bg-white/10 hover:bg-brandOrange-500 border border-white/15 text-white p-3 rounded-xl text-xs sm:text-sm font-semibold transition flex flex-col items-center justify-center gap-1.5 backdrop-blur-sm">
+                            <i class="fas fa-calendar-day text-brandOrange-400 group-hover:text-white text-lg"></i>
+                            <span>Daily GK Quiz</span>
+                        </button>
+                        <button onclick="openSetupModal('Current Affairs', 'subject', 'Current Affairs')" class="bg-white/10 hover:bg-brandOrange-500 border border-white/15 text-white p-3 rounded-xl text-xs sm:text-sm font-semibold transition flex flex-col items-center justify-center gap-1.5 backdrop-blur-sm">
+                            <i class="fas fa-newspaper text-brandOrange-400 text-lg"></i>
+                            <span>Daily Current Affairs</span>
+                        </button>
+                        <button onclick="openSetupModal('PYQ Practice', 'subject', 'Previous Year Questions (PYQ)')" class="bg-white/10 hover:bg-brandOrange-500 border border-white/15 text-white p-3 rounded-xl text-xs sm:text-sm font-semibold transition flex flex-col items-center justify-center gap-1.5 backdrop-blur-sm">
+                            <i class="fas fa-history text-brandOrange-400 text-lg"></i>
+                            <span>PYQ Practice</span>
+                        </button>
+                        <button onclick="openSetupModal('Full Mock Test', 'all', 'Full Mock Test')" class="bg-white/10 hover:bg-brandOrange-500 border border-white/15 text-white p-3 rounded-xl text-xs sm:text-sm font-semibold transition flex flex-col items-center justify-center gap-1.5 backdrop-blur-sm">
+                            <i class="fas fa-file-alt text-brandOrange-400 text-lg"></i>
+                            <span>Mock Test</span>
+                        </button>
+                        <button onclick="document.getElementById('subjects-section').scrollIntoView({behavior:'smooth'})" class="bg-white/10 hover:bg-brandOrange-500 border border-white/15 text-white p-3 rounded-xl text-xs sm:text-sm font-semibold transition flex flex-col items-center justify-center gap-1.5 backdrop-blur-sm">
+                            <i class="fas fa-layer-group text-brandOrange-400 text-lg"></i>
+                            <span>Topic Wise Test</span>
+                        </button>
+                        <button onclick="openSetupModal('Random Practice', 'random', 'Random Question Practice')" class="bg-white/10 hover:bg-brandOrange-500 border border-white/15 text-white p-3 rounded-xl text-xs sm:text-sm font-semibold transition flex flex-col items-center justify-center gap-1.5 backdrop-blur-sm">
+                            <i class="fas fa-random text-brandOrange-400 text-lg"></i>
+                            <span>Random Practice</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Exam Category (परीक्षा के अनुसार चुनें) -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 border-l-4 border-brandOrange-500 pl-3">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-brandBlue-900">परीक्षा के अनुसार टेस्ट चुनें (Exam Category)</h3>
+                        <p class="text-sm text-slate-500">अपनी लक्ष्य परीक्षा पर क्लिक करें और प्रश्नों की संख्या चुनकर टेस्ट शुरू करें</p>
+                    </div>
+                </div>
+
+                <div id="exam-categories-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </section>
+
+            <!-- Section: Subjects / Topics (विषय के अनुसार चुनें - 13 Subjects) -->
+            <section id="subjects-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 border-l-4 border-brandBlue-800 pl-3">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-brandBlue-900">विषयवार GK / GS प्रैक्टिस (Subjects & Topics)</h3>
+                        <p class="text-sm text-slate-500">किसी भी विषय पर क्लिक करके उसका टॉपिक-वाइज ऑनलाइन टेस्ट दें</p>
+                    </div>
+                </div>
+
+                <div id="subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </section>
+
+            <!-- Quick Stats & Info Banner -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mb-6">
+                <div class="bg-brandBlue-900 rounded-2xl p-6 sm:p-8 text-white shadow-xl grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-brandOrange-500" id="total-bank-count">60+</div>
+                        <div class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">प्रमाणित हिंदी प्रश्न</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-white">13</div>
+                        <div class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">प्रमुख GK/GS विषय</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-brandOrange-500">10</div>
+                        <div class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">प्रतियोगी परीक्षा श्रेणियां</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-white">100%</div>
+                        <div class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">विस्तृत हिंदी व्याख्या</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== 2. QUIZ INTERFACE VIEW ==================== -->
+        <div id="quiz-view" class="hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+            
+            <!-- Quiz Top Status Bar -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-5 mb-4 sm:mb-6 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span id="quiz-badge" class="inline-block bg-brandBlue-100 text-brandBlue-800 text-xs font-bold px-2.5 py-0.5 rounded-md mb-1">Mock Test</span>
+                    <h2 id="quiz-title" class="text-lg sm:text-xl font-bold text-brandBlue-900 leading-tight">General Knowledge Test</h2>
+                </div>
+
+                <div class="flex items-center gap-3 sm:gap-5 ml-auto">
+                    <!-- Live Timer -->
+                    <div class="flex items-center gap-2 bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl">
+                        <i class="fas fa-clock text-brandOrange-500 animate-pulse"></i>
+                        <div>
+                            <div class="text-[10px] text-slate-500 font-semibold uppercase leading-none">शेष समय</div>
+                            <div id="quiz-timer" class="text-base sm:text-lg font-extrabold text-brandBlue-900 font-mono leading-tight">10:00</div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Test Button -->
+                    <button onclick="openSubmitConfirmModal()" class="bg-brandOrange-500 hover:bg-brandOrange-600 text-white font-bold px-4 sm:px-6 py-2.5 rounded-xl shadow-md hover:shadow-lg transition text-sm sm:text-base flex items-center gap-2">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Submit Test</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Quiz Grid: Left (Question Area) & Right (Question Palette) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+                
+                <!-- Question Card Area (8 Columns on Desktop) -->
+                <div class="lg:col-span-8 flex flex-col">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 flex-grow">
+                        
+                        <!-- Question Header -->
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3.5 mb-5">
+                            <span class="bg-brandBlue-900 text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-lg">
+                                प्रश्न <span id="current-q-num">1</span> / <span id="total-q-num">10</span>
+                            </span>
+                            <div class="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                                <span id="q-subject-tag" class="bg-slate-100 px-2.5 py-1 rounded-md text-slate-700">इतिहास</span>
+                                <span class="text-green-600 bg-green-50 px-2 py-1 rounded-md">+1 अंक</span>
+                            </div>
+                        </div>
+
+                        <!-- Question Text -->
+                        <h3 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 mb-6 leading-relaxed">
+                            प्रश्न लोड हो रहा है...
+                        </h3>
+
+                        <!-- 4 Options (A, B, C, D) -->
+                        <div id="options-container" class="space-y-3 sm:space-y-3.5">
+                            <!-- Options rendered dynamically via JS -->
+                        </div>
+
+                        <!-- Instant Explanation Box (Appears after selecting an option) -->
+                        <div id="explanation-box" class="hidden mt-6 p-4 sm:p-5 rounded-xl bg-blue-50/80 border border-blue-200 text-slate-800 transition-all">
+                            <div class="flex items-center gap-2 font-bold text-brandBlue-900 mb-1.5 text-sm sm:text-base">
+                                <i class="fas fa-lightbulb text-brandOrange-500 text-lg"></i>
+                                <span>विस्तृत व्याख्या (Explanation):</span>
+                            </div>
+                            <p id="explanation-text" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
+                        </div>
+
+                    </div>
+
+                    <!-- Bottom Navigation Controls (Previous & Next) -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mt-4 flex items-center justify-between gap-3">
+                        <button id="prev-btn" onclick="prevQuestion()" class="px-4 sm:px-6 py-2.5 rounded-xl font-bold text-sm sm:text-base border-2 border-slate-200 text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Previous</span>
+                        </button>
+
+                        <button onclick="clearCurrentResponse()" id="clear-btn" class="text-xs sm:text-sm font-semibold text-slate-500 hover:text-brandOrange-600 px-3 py-2 rounded-lg transition hidden">
+                            उत्तर हटाएँ
+                        </button>
+
+                        <button id="next-btn" onclick="nextQuestion()" class="px-5 sm:px-7 py-2.5 rounded-xl font-bold text-sm sm:text-base bg-brandBlue-900 hover:bg-brandBlue-800 text-white shadow transition flex items-center gap-2">
+                            <span>Next</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question Palette Sidebar (4 Columns on Desktop) -->
+                <div class="lg:col-span-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sticky top-24">
+                        <h4 class="font-bold text-brandBlue-900 text-base sm:text-lg border-b border-slate-100 pb-3 mb-4 flex items-center justify-between">
+                            <span><i class="fas fa-th text-brandOrange-500 mr-2"></i>Question Palette</span>
+                            <span id="palette-progress" class="text-xs font-semibold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">0/10 हल</span>
+                        </h4>
+
+                        <!-- Legend -->
+                        <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 mb-4 bg-slate-
